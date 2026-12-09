@@ -46,7 +46,7 @@ One CSV holds sales, customers, products, locations and shipping in the same row
 
 The dataset is the Central region of the Superstore extract: 2,323 order lines, 1,175 orders, 629 customers, 1,310 products and 195 locations, covering orders from 3 January 2013 to 30 December 2016. The file is [`data/Central_Superstore.csv`](data/Central_Superstore.csv), 21 columns.
 
-Order IDs carry the years 2011 to 2014 (for example `CA-2011-103800`) while the order dates run 2013 to 2016. That offset is the known anonymisation of the public Superstore data, and the IDs are kept as they are in the extract.
+Order IDs carry the years 2011 to 2014 (for example `CA-2011-103800`) while the order dates run 2013 to 2016. The IDs are kept as they are in the extract.
 
 ## How it is built
 
