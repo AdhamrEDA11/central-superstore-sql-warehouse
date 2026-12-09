@@ -1,6 +1,6 @@
 [![The cover of the Central Superstore case study](images/00-cover.png)](docs/case-study.pdf)
 
-**[Read the case study (PDF)](docs/case-study.pdf)** · 12 pages, with the schema, the numbers and the limits
+**[Read the case study (PDF)](docs/case-study.pdf)** · 13 pages, with the schema, the numbers and the limits
 
 # Central Superstore
 
@@ -18,6 +18,8 @@ One flat sales extract turned into a SQL Server database. The extract lands in a
 | **Query layer** | 5 analytical queries, 3 reports, 3 views, 3 procedures |
 | **Written in** | T-SQL, run in SQL Server Management Studio |
 
+Totals summed from `FactSales` differ from these by a few cents: `Sales` and `Profit` are `DECIMAL(12,2)`, so the load rounds every line and the cents accumulate. The fact table gives $501,239.88 sales and $39,706.45 profit against $501,239.89 and $39,706.36 computed from the CSV, which are the figures quoted here.
+
 ## What is in this repository
 
 ```
@@ -25,7 +27,7 @@ README.md                          this file
 images/00-cover.png                the cover of the case study
 sql/central_superstore_warehouse.sql   the whole build, in phases, 406 lines
 data/Central_Superstore.csv        the extract the script loads, 21 columns
-docs/case-study.pdf                the written case study, 12 pages
+docs/case-study.pdf                the written case study, 13 pages
 docs/data-model.md                 every table, column, key and relationship
 docs/queries.md                    the queries, views and procedures, and what each returns
 images/01-model-diagram.png        the schema as drawn in SQL Server
