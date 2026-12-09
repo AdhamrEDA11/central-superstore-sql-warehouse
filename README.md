@@ -127,6 +127,10 @@ Checked against the extract: every staging column's type and width (longest valu
 
 Not checked: the phase 1 script has not been executed against a SQL Server as part of this repository's checks, so the two check queries above are what a first run should be read against. The screenshots, the figures and the executed result grid in `images/` come from the run in SQL Server Management Studio that the Analysis & Design document describes.
 
+### Where the two documents differ from this
+
+`docs/analysis-and-design.pdf` and `docs/case-study.pdf` were both written from the original run in SQL Server Management Studio, before `sql/00_create_database_and_load_staging.sql` existed. Where the Analysis & Design document says phase 1 is not in the file, and where the case study's file listing leaves out the load and says the script does not create the database or load the CSV, that was true of the repository when they were written. The phase 1 script is now committed and the two-step section above supersedes those sentences; nothing else in either document changes.
+
 ## Limitations
 
 - **The load is a script, not a pipeline.** Phase 1 creates the database, lands the extract and types it; it is run by hand from SSMS like the rest, and the extract has to be reachable by the SQL Server service account.
