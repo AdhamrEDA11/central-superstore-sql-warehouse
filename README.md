@@ -1,10 +1,14 @@
-[![The cover of the Central Superstore case study](images/00-cover.png)](docs/case-study.pdf)
+[![The cover of the Central Superstore Analysis & Design document](images/00-analysis-and-design.png)](docs/analysis-and-design.pdf)
 
-**[Read the case study (PDF)](docs/case-study.pdf)** · 13 pages, with the schema, the numbers and the limits
+**[Read the Analysis & Design document (PDF)](docs/analysis-and-design.pdf)** · 32 pages, with the analysis, the design of the database and its query layer, and how each figure was validated
 
 # Central Superstore
 
 One flat sales extract turned into a SQL Server database. The extract lands in a staging table; everything after that is modelling: one fact table, five dimensions on surrogate keys, a generated calendar, deduplicated loading, four indexes, and a query layer of five analytical queries, three KPI views and three stored procedures.
+
+[![The cover of the Central Superstore case study](images/00-cover.png)](docs/case-study.pdf)
+
+**[Read the case study (PDF)](docs/case-study.pdf)** · 13 pages, with the schema, the numbers and the limits
 
 ## At a glance
 
@@ -24,9 +28,11 @@ Totals summed from `FactSales` differ from these by a few cents: `Sales` and `Pr
 
 ```
 README.md                          this file
+images/00-analysis-and-design.png  the cover of the Analysis & Design document
 images/00-cover.png                the cover of the case study
 sql/central_superstore_warehouse.sql   the whole build, in phases, 406 lines
 data/Central_Superstore.csv        the extract the script loads, 21 columns
+docs/analysis-and-design.pdf       the Analysis & Design document, 32 pages
 docs/case-study.pdf                the written case study, 13 pages
 docs/data-model.md                 every table, column, key and relationship
 docs/queries.md                    the queries, views and procedures, and what each returns
