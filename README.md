@@ -145,3 +145,7 @@ Every figure above is computed from `data/Central_Superstore.csv` using the same
 ---
 
 Adham Reda · data analyst · built in SQL Server with T-SQL
+
+---
+
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
