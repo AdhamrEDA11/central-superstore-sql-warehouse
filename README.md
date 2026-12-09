@@ -30,7 +30,8 @@ Totals summed from `FactSales` differ from these by a few cents: `Sales` and `Pr
 README.md                          this file
 images/00-analysis-and-design.png  the cover of the Analysis & Design document
 images/00-cover.png                the cover of the case study
-sql/central_superstore_warehouse.sql   the whole build, in phases, 406 lines
+sql/00_create_database_and_load_staging.sql  phase 1: the database, the staging table and the load
+sql/central_superstore_warehouse.sql   the build from phase 2 on, 406 lines
 data/Central_Superstore.csv        the extract the script loads, 21 columns
 docs/analysis-and-design.pdf       the Analysis & Design document, 32 pages
 docs/case-study.pdf                the written case study, 13 pages
@@ -113,11 +114,22 @@ FactSales holds the two date keys, the four dimension keys, and sales, quantity,
 
 ## Reproducing it
 
-The script expects a database called `Central_Superstore` with the extract already loaded into a table of the same name: the CSV's 21 columns, with `Order_Date` and `Ship_Date` stored as `DATE`. It starts at phase 2, so the database and that staging table exist before the first statement runs. From there it creates the dimensions, generates the calendar, loads the fact table, indexes it and creates the query layer in order.
+Two scripts, in order, both from a clone of this repository.
+
+1. **`sql/00_create_database_and_load_staging.sql`** creates the `Central_Superstore` database, creates `dbo.Central_Superstore_raw` and bulk-loads `data/Central_Superstore.csv` into it, then fills the typed staging table `dbo.Central_Superstore`. Set `@CsvPath` at the top of that script to the extract's full path as the SQL Server service account sees it: `BULK INSERT` reads the file on the server, so a path on the workstation running SSMS only works when SQL Server is on that workstation.
+2. **`sql/central_superstore_warehouse.sql`** is the build from phase 2 on: the dimensions, the calendar, the fact load, the indexes and the query layer.
+
+The extract's dates are `dd-mm-yy` with two-digit years, which the server would read as `mm-dd-yy` under its default language. The load therefore lands every column as text and parses the dates explicitly, so the file's meaning does not depend on the server's language setting. Two checks in the phase 1 script say whether the load is sound: the pre-flight counts unparsed dates and numbers and must return 0 for all of them, and the post-load check must return 2,323 rows, 1,175 orders, sales of 501,239.8908 and profit of 39,706.3625.
+
+### What has been checked, and what has not
+
+Checked against the extract: every staging column's type and width (longest values per column, four-decimal sales and profit, 2,323 rows, dates parsing as `dd-mm-yy` with no failures), and that every statement in both scripts parses as T-SQL. Recomputed from the extract with the same conversion the load applies: 629 customers, 1,310 products, 195 locations, 4 ship modes, 2,323 fact rows, and the fact-table totals of 501,239.88 sales and 39,706.45 profit that the README quotes, which are the extract's totals rounded to cents per line.
+
+Not checked: the phase 1 script has not been executed against a SQL Server as part of this repository's checks, so the two check queries above are what a first run should be read against. The screenshots, the figures and the executed result grid in `images/` come from the run in SQL Server Management Studio that the Analysis & Design document describes.
 
 ## Limitations
 
-- **It starts at phase 2.** The script does not create the database or load the CSV; both are expected to be in place first.
+- **The load is a script, not a pipeline.** Phase 1 creates the database, lands the extract and types it; it is run by hand from SSMS like the rest, and the extract has to be reachable by the SQL Server service account.
 - **The calendar runs past the data.** `DimDate` stops at 2017-12-31 and the extract stops at 30 December 2016, so 2017 is an empty year on the calendar.
 - **It is a full rebuild, not an incremental load.** Every run clears and reloads each dimension, which suits a small extract but not a growing one.
 - **One region.** The extract is the Central region only, so nothing here supports a cross-region comparison.
