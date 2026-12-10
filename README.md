@@ -57,6 +57,10 @@ The dataset is the Central region of the Superstore extract: 2,323 order lines, 
 
 Order IDs carry the years 2011 to 2014 (for example `CA-2011-103800`) while the order dates run 2013 to 2016. The IDs are kept as they are in the extract.
 
+The extract is the Tableau `Sample - Superstore` sample data, the same dataset the superstore pipeline repository uses, cut to the Central region: all 629 customers here also appear in the full 9,994-row file. The company and its customers are fictitious. The names are invented sample values, and no real person's details are in this file.
+
+It is not the author's own data, and the right to redistribute it is not established. The full dataset circulates on Kaggle under the licence "Other (specified in description)", where the uploader states that they do not own it and that it is for educational purposes only. The CSV is included here as the working copy this project loads. Anyone reusing it should confirm the terms themselves.
+
 ## How it is built
 
 ### The schema
@@ -148,4 +152,4 @@ Adham Reda · data analyst · built in SQL Server with T-SQL
 
 ---
 
-Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda. The dataset is not covered by the MIT licence; see The data above.
