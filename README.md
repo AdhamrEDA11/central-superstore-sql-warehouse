@@ -10,6 +10,18 @@ One flat sales extract turned into a SQL Server database. The extract lands in a
 
 **[Read the case study (PDF)](docs/case-study.pdf)** · 13 pages, with the schema, the numbers and the limits
 
+![The star schema in SQL Server: one fact table and five dimensions on surrogate keys.](images/01-model-diagram.png)
+
+*The star schema in SQL Server: one fact table and five dimensions on surrogate keys.*
+
+**The question.** What does it take to make one flat CSV answerable: which keys, which grain, which calendar, and which query layer, so the same question is answered the same way every time?
+
+**What it found.**
+- Furniture is 32.68% of revenue and returns a loss of $2,871.05, a margin of -1.75%, and seven sub-categories lose money.
+- 191 of 629 customers sit above the average customer total of $796.88; the largest is $18,437.14, 3.68% of all sales.
+
+**Running it.** SQL Server with T-SQL: run `sql/00_create_database_and_load_staging.sql` first, then `sql/central_superstore_warehouse.sql` top to bottom. The staging load reads `data/Central_Superstore.csv` by path, so set that path to where the file sits.
+
 ## At a glance
 
 | | |
